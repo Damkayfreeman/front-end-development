@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>News Video Grid Layout</title>
+<style>
+  /* Reset */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #fff;
+    color: #202124;
+  }
+  
+  /* Container for all videos */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  /* Single video card */
+  .video-card {
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  /* Thumbnail container for relative positioning overlays */
+  .thumbnail-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #eee;
+    overflow: hidden;
+  }
+
+  /* Thumbnail image */
+  .thumbnail-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  /* Video duration badge bottom right */
+  .duration-badge {
+    position: absolute;
+    bottom: 6px;
+    right: 6px;
+    background-color: rgba(0,0,0,0.85);
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 5px;
+    border-radius: 3px;
+    font-family: monospace;
+  }
+
+  /* Channel branding overlays like "Sky News", "LIVE", etc */
+  .overlay-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 6px;
+    border-radius: 4px;
+    color: white;
+    background-color: #e50914; /* default red for Sky News */
+    box-shadow: 0 0 6px rgba(0,0,0,0.3);
+    user-select: none;
+  }
+  .overlay-badge.yellow {
+    background-color: #f8d22a;
+    color: #222;
+  }
+  .overlay-badge.blue {
+    background-color: #0077cc;
+  }
+
+  /* Info below thumbnail */
+  .video-info {
+    padding: 10px 6px 0 6px;
+  }
+
+  .video-title {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 6px 0;
+  }
+
+  .video-channel {
+    font-size: 13px;
+    font-weight: 500;
+    color: #606060;
+    margin-bottom: 2px;
+  }
+
+  .video-views {
+    font-size: 12px;
+    color: #909090;
+  }
+
+  /* Responsive: fewer columns on smaller screens */
+
+  
+  @media (max-width: 900px) {
+    .video-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="video-grid">
+
+  <div class="video-card">
+    <div class="thumbnail-container">
+      <img src="images/A.png"/>
+      <div class="duration-badge">2:58</div>
+    </div>
+    <div class="video-info">
+      <h3 class="video-title">Afghan interpreter’s family ‘waiting for death’ under Taliban after UK military data breach</h3>
+      <div class="video-channel">Sky News</div>
+      <div class="video-views">1.5K views · 37 minutes ago</div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="thumbnail-container">
+      <img src="https://i.imgur.com/8czJh4K.jpg" alt="MP suspension video" />
+      <div class="overlay-badge yellow">BREAKING NEWS</div>
+      <div class="duration-badge">7:03</div>
+    </div>
+    <div class="video-info">
+      <h3 class="video-title">Suspended MP: ‘There are lines I will not cross’</h3>
+      <div class="video-channel">Sky News</div>
+      <div class="video-views">34K views · 4 hours ago</div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="thumbnail-container">
+      <img src="https://i.imgur.com/3dpMj6X.jpg" alt="Syria military strike" />
+      <div class="overlay-badge blue">4 News</div>
+      <div class="duration-badge">15:34</div>
+    </div>
+    <div class="video-info">
+      <h3 class="video-title">Israel attacks Syria targeting military sites in Damascus and the south</h3>
+      <div class="video-channel">Channel 4 News</div>
+      <div class="video-views">6.1K views · 2 hours ago</div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="thumbnail-container">
+      <img src="https://i.imgur.com/2uF1k3V.jpg" alt="Water levels drought" />
+      <div class="overlay-badge">ITV News</div>
+      <div class="duration-badge">3:30</div>
+    </div>
+    <div class="video-info">
+      <h3 class="video-title">West and East Midlands moves into drought with some water levels at their lowest for 50 years</h3>
+      <div class="video-channel">ITV News</div>
+      <div class="video-views">33K views · 1 day ago</div>
+    </div>
+  </div>
+
+  <!-- Add more videos similarly -->
+
+</div>
+
+</body>
+</html>

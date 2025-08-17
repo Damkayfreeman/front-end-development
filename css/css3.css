@@ -1,0 +1,43 @@
+
+
+.fade-in {
+    background: lightgreen;
+    padding: 20px;
+    animation-name: fadein;
+    animation-duration: 5s;
+    animation-timing-function: ease-in-out;
+    animation-fill-mode: forwards;
+    animation-iteration-count: infinite;
+}
+
+@keyframes fadein{
+    from { opacity: 0;} /*start*/
+    to { opacity: 1; background: red;} /*end*/
+}
+
+.bounce {
+    background: orange;
+    padding: 20px;
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce{
+    0% {transform: translateY(0);}
+    50% {transform: translateY(-30px);}
+    100% {transform: translateY(0);}
+}
+
+.box {
+    background: rgb(188, 144, 238);
+    border: 4px solid;
+    width: 250px;
+    height: 250px;
+    text-align: center;
+    font-size: 225px;;
+    color: white;
+
+    /*transform: translateX(50PX);
+    transform: translateY(50px);
+    transform: translate(50px,50px);*/
+}
+
