@@ -88,11 +88,6 @@
     color: red;
 }
 
-.lorem {
-    margin-top: 60px;
-    color: blue;
-}
-
 @media(max-width: 313px) {
     .lorem {
         color: blue;
